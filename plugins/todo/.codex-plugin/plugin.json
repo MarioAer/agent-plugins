@@ -1,6 +1,6 @@
 {
   "name": "todo",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "description": "Capture deferred tasks mid-session into an untracked project todo list without interrupting the current task.",
   "author": {
     "name": "MarioAer",

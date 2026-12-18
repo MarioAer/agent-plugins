@@ -247,7 +247,7 @@ S23() {
   new_repo "$WORK/s23"
   todo "/todo line one
 line two" >/dev/null
-  check "newline collapsed" has_line .todo/todo.md "- [ ] line one line two ($TODAY, branch: main)"
+  check "newline collapsed" has_item .todo/todo.md "line one line two" "$TODAY, branch: main"
 }
 
 # Model-invoked skill use needs Skill(todo:capture) approval; granted here as a user would.

@@ -225,6 +225,9 @@ check_text "fallback.md writes the worktree field" grep -Fq ', worktree: ' "$ROO
 check_text "fallback.md has a Done section" grep -q '^## Done' "$ROOT/skills/capture/fallback.md"
 # 0.9: session ownership in the skill texts, the README and the release.
 check_text "fallback.md writes the session field" grep -Fq ', session: ' "$ROOT/skills/capture/fallback.md"
+# Only trailing #tokens are tags; a word such as "tagged" before them stays item text (e2e S36).
+# shellcheck disable=SC2016  # backticks are literal Markdown
+check_text "fallback.md shows that words before the tags stay text" grep -Fq '`fallback tagged #ops` is the text `fallback tagged` with the tag `ops`' "$ROOT/skills/capture/fallback.md"
 check_text "fallback.md reads the Todo session line" grep -Fq 'Todo session:' "$ROOT/skills/capture/fallback.md"
 check_text "fallback.md traces a cross-session close" grep -Fq 'done by claude, session ' "$ROOT/skills/capture/fallback.md"
 # shellcheck disable=SC2016  # $1 expands in the child shell
@@ -239,7 +242,7 @@ check_text "an own invocation without a todo request stays self-initiated" grep 
 # shellcheck disable=SC2016  # $1 expands in the child shell
 check_text "skill files located before section 1" bash -c 'sed "/^## 1\./q" "$1" | grep -Fq "in this skill'"'"'s folder"' _ "$ROOT/skills/capture/SKILL.md"
 check_text "README.md has the 0.9 section" grep -Fq '## Changes in 0.9' "$ROOT/README.md"
-check_text "plugin.json version is 0.10.0" grep -Fq '"version": "0.10.0"' "$ROOT/.claude-plugin/plugin.json"
+check_text "plugin.json version is 0.10.1" grep -Fq '"version": "0.10.1"' "$ROOT/.claude-plugin/plugin.json"
 check_text "SKILL.md knows TODO_DONE" grep -Fq 'TODO_DONE' "$ROOT/skills/capture/SKILL.md"
 # shellcheck disable=SC2016  # $1 expands in the child shell
 check_text "SKILL.md drops the hook-only markers" bash -c '! grep -Eq "TODO_(REVIEW|LIST|EMPTY)" "$1"' _ "$ROOT/skills/capture/SKILL.md"
