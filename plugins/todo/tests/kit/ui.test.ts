@@ -179,14 +179,21 @@ each('review opens the pane with a cursor row, a detail card and hotkey buttons;
   await ui.unmount()
 })
 
-each('review with no items answers the empty line; headless review passes to core', async (surface, $, on) => {
+each('review with no items answers the empty line; headless /todo review lists, /todo:capture review passes to core', async (surface, $, on) => {
   const h = host(on, { surfaces: [surface] })
   expect((await $.command.run(typed('review'))).text).toBe('Todo list is empty.')
   expect(h.opened).toEqual([])
   h.files.set(todoFile(), TWO)
   h.surfaces.length = 0                       // the session is headless from here
+  const list = (await $.command.run(typed('list', 'todo'))).text
+  // Core has no /todo of its own (the mod registered it), so the mod answers as review.md does without a way to ask.
+  expect((await $.command.run(typed('review', 'todo'))).text).toBe(`${list}\nReview needs an interactive session.`)
+  expect(h.reachedCore).toEqual([])
+  expect(h.opened).toEqual([])
+  expect(h.files.get(todoFile())).toBe(TWO)   // nothing written
+  // The skill's own command reaches the skill, whose review.md runs the question loop where Claude can ask.
   await $.command.run(typed('review'))
-  expect(h.reachedCore).toEqual(['command.run'])   // the mod passed it by
+  expect(h.reachedCore).toEqual(['command.run'])
 })
 
 each('focus is visible: accent border, inverse cursor and a badge; unfocused dims and says how to focus', async (surface, $, on) => {

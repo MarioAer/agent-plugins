@@ -619,7 +619,14 @@ async function runCommand($, e, next) {
     return { text: 'What should go on the todo list?' }
   }
   if (mode === 'review') {
-    if ((await $.session.surfaces()).length === 0) return next(e)
+    if ((await $.session.surfaces()).length === 0) {
+      // /todo:capture reaches the skill, whose review.md asks where it can. Core has no /todo of its own (the mod
+      // registered it), so a headless /todo review is answered here as review.md answers without a way to ask.
+      if (e.command !== COMMAND) return next(e)
+      const listed = await listText($, cwd)
+      if (!listed.items || listed.items.length === 0) return { text: listed.items ? 'Todo list is empty.' : listed.text }
+      return { text: `${listed.text}\nReview needs an interactive session.` }
+    }
     const listed = await listText($, cwd)
     if (!listed.items) return { text: listed.text }
     if (listed.items.length === 0) return { text: 'Todo list is empty.' }
