@@ -1,0 +1,28 @@
+{
+  "name": "agent-plugins",
+  "interface": {
+    "displayName": "Agent Plugins"
+  },
+  "plugins": [
+    {
+      "name": "todo",
+      "source": "./plugins/todo",
+      "description": "Capture deferred tasks mid-session into an untracked project todo list without interrupting the current task.",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "skim",
+      "source": "./plugins/skim",
+      "description": "Keeps bulk file contents out of the main model's context: a read guard that teaches outlining first, and a Haiku worker for questions that still need the whole file.",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
