@@ -45,14 +45,14 @@ codex plugin add skim@agent-plugins
 
 In the interactive Codex, `/plugins` lists them; Space turns an installed plugin on or off.
 
-**Scope.** Codex installs plugins for your user. To turn one on or off for a single repository, add to that repository's `.codex/config.toml` (Codex reads it only in trusted projects):
+**Scope.** Codex installs plugins for your user only: `codex plugin add` has no project scope, and a repository's config cannot install a plugin. A repository can turn an installed plugin off for itself in its `.codex/config.toml` (Codex reads it only in trusted projects):
 
 ```toml
 [plugins."todo@agent-plugins"]
-enabled = true
+enabled = false
 ```
 
-**Update:** `codex plugin marketplace upgrade agent-plugins`, then `codex plugin add <plugin>@agent-plugins` again. **Remove:** `codex plugin remove <plugin>@agent-plugins`.
+**Update:** `codex plugin marketplace upgrade agent-plugins` fetches the marketplace and moves installed plugins to the new version. **Remove:** `codex plugin remove <plugin>@agent-plugins`.
 
 ## Other tools
 
