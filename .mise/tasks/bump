@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+#MISE description="Raise a plugin's version in its Claude Code and Codex manifests"
+#USAGE arg "<plugin>" help="Plugin directory under plugins/"
+#USAGE arg "<level>" help="Which part to raise" {
+#USAGE   choices "patch" "minor" "major"
+#USAGE }
+set -euo pipefail
+
+manifest="plugins/${usage_plugin:?}/.claude-plugin/plugin.json"
+[ -f "$manifest" ] || {
+  echo "no such plugin: $usage_plugin" >&2
+  exit 1
+}
+current=$(jq -r .version "$manifest")
+IFS=. read -r major minor patch <<<"$current"
+case "${usage_level:?}" in
+  major) next="$((major + 1)).0.0" ;;
+  minor) next="$major.$((minor + 1)).0" ;;
+  patch) next="$major.$minor.$((patch + 1))" ;;
+esac
+# Both manifests carry the version (tests/validate.sh C17 checks they agree).
+for file in "$manifest" "plugins/$usage_plugin/.codex-plugin/plugin.json"; do
+  [ -f "$file" ] || continue
+  tmp=$(mktemp)
+  jq --arg v "$next" '.version = $v' "$file" >"$tmp" && mv "$tmp" "$file"
+done
+echo "$usage_plugin: $current -> $next"
